@@ -35,6 +35,10 @@ jobs:
           fi
           echo "PROJECT_DIR=$(dirname "$GRADLE_FILE")" >> $GITHUB_ENV
 
+      - name: Fix debug signing
+        run: |
+          sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' "$PROJECT_DIR/app/build.gradle.kts"
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
